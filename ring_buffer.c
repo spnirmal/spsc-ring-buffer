@@ -13,7 +13,7 @@ int buff_init(ring_buffer_t *buffer) {
 }
 
 bool rb_isFull(ring_buffer_t *buffer) {
-  if (buffer != NULL && buffer->tail == (buffer->head + 1) % CAPACITY) {
+  if (buffer != NULL && buffer->tail == (buffer->head + 1) & (CAPACITY - 1)) {
     return true;
   }
   return false;
@@ -29,7 +29,7 @@ bool rb_isEmpty(ring_buffer_t *buffer) {
 int rb_addToBuff(ring_buffer_t *buffer, uint8_t data) {
   if (!rb_isFull(buffer)) {
     buffer->buffer[buffer->head] = data;
-    buffer->head = (buffer->head + 1) % CAPACITY;
+    buffer->head = (buffer->head + 1) & (CAPACITY - 1);
     return 1;
   }
   return 0;
@@ -38,7 +38,7 @@ int rb_addToBuff(ring_buffer_t *buffer, uint8_t data) {
 int rb_popFromBuff(ring_buffer_t *buffer, uint8_t *store) {
   if (!rb_isEmpty(buffer) && store != NULL) {
     *store = buffer->buffer[buffer->tail];
-    buffer->tail = (buffer->tail + 1) % CAPACITY;
+    buffer->tail = (buffer->tail + 1) & (CAPACITY - 1);
     return 1;
   }
   return 0;
