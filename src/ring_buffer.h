@@ -1,9 +1,9 @@
 #ifndef RING_BUFFER
 #define RING_BUFFER
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-
 #define CAPACITY 64
 
 typedef struct {

@@ -13,7 +13,7 @@ int buff_init(ring_buffer_t *buffer) {
 }
 
 bool rb_isFull(ring_buffer_t *buffer) {
-  if (buffer != NULL && buffer->tail == (buffer->head + 1) & (CAPACITY - 1)) {
+  if (buffer != NULL && buffer->tail == ((buffer->head + 1) & (CAPACITY - 1))) {
     return true;
   }
   return false;
