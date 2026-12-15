@@ -1,12 +1,13 @@
 #include "ring_buffer.h"
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
 int buff_init(ring_buffer_t *buffer) {
   if (buffer != NULL) {
-    buffer->head = 0;
-    buffer->tail = 0;
+    atomic_init(&buffer->head, 0);
+    atomic_init(&buffer->tail, 0);
     return 1;
   }
   return 0;

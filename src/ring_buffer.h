@@ -1,15 +1,17 @@
 #ifndef RING_BUFFER
 #define RING_BUFFER
 
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+
 #define CAPACITY 64
 
 typedef struct {
   uint8_t buffer[CAPACITY];
-  size_t head;
-  size_t tail;
+  atomic_size_t head;
+  atomic_size_t tail;
 } ring_buffer_t;
 
 int buff_init(ring_buffer_t *buffer);
