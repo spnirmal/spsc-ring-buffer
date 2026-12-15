@@ -7,27 +7,17 @@ int main() {
   ring_buffer_t buffer;
 
   buff_init(&buffer);
-  rb_addToBuff(&buffer, 1);
 
-  rb_addToBuff(&buffer, 2);
+  for (uint8_t i = 0; i < 65; i++) {
+    rb_addToBuff(&buffer, i);
+    printf("%d\n", i);
+  }
 
-  rb_addToBuff(&buffer, 3);
-
-  rb_addToBuff(&buffer, 4);
-
-  uint8_t store;
-
-  rb_popFromBuff(&buffer, &store);
-  printf("%d", store);
-
-  rb_popFromBuff(&buffer, &store);
-  printf("%d", store);
-
-  rb_popFromBuff(&buffer, &store);
-  printf("%d", store);
-
-  rb_popFromBuff(&buffer, &store);
-  printf("%d", store);
+  for (uint8_t i = 0; i < 65; i++) {
+    uint8_t store;
+    rb_popFromBuff(&buffer, &store);
+    printf("%d\n", store);
+  }
 
   return 0;
 }
